@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfólio de João Augusto Oliveira Lacerda — Engenheiro de Computação, pós-graduando em Desenvolvimento Full Stack, Cloud Computing e Ciência de Dados, QA e Instrutor de Tecnologia.">
+    <title>João Augusto Lacerda | Engenheiro de Computação, Dev Web &amp; QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body class="bg-grid">
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-content">
+            <a href="#topo" class="logo"><span>&lt;</span>JoãoLacerda<span>/&gt;</span></a>
+            <ul class="nav-links">
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#habilidades">Stack Técnica</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <button type="button" class="btn-print" onclick="window.print()" title="Gerar versão limpa em PDF">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path
+                        d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" />
+                </svg>
+                Salvar PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- Section -->
+    <section class="hero" id="topo">
+        <div class="container hero-grid">
+            <div>
+                <div class="status-badge">
+                    <span class="pulse-dot"></span>
+                    Disponível para estágio e oportunidades em Dev Web &amp; QA
+                </div>
+                <h1>João Augusto <span class="highlight">Oliveira Lacerda</span></h1>
+                <p class="hero-subtitle">
+                    <strong>Engenheiro de Computação</strong> e pós-graduando em Desenvolvimento Full Stack,
+                    Cloud Computing e Ciência de Dados pela Gran Faculdade. Experiência em Garantia de Qualidade
+                    (QA) e docência em informática e programação.
+                </p>
+                <div class="hero-meta">
+                    <span>📍 Ji-Paraná, RO</span>
+                    <span>🎓 Eng. Computação (2026)</span>
+                    <span>📚 Pós em Full Stack &amp; Dados</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="https://wa.me/5569993916168?text=Ol%C3%A1%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade."
+                        target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Chamar no WhatsApp
+                    </a>
+                    <button type="button" class="btn-secondary" onclick="copyEmail()">
+                        Copiar E-mail
+                    </button>
+                    <a href="https://github.com/joao-lc" target="_blank" rel="noopener noreferrer"
+                        class="btn-secondary">
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/joao-lacerda-57160a192" target="_blank"
+                        rel="noopener noreferrer" class="btn-secondary">
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <!-- Interativo CLI Terminal -->
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="terminal-title">joao@lacerda-portfolio: ~ (bash)</div>
+                </div>
+                <div class="terminal-body" id="terminal-output">
+                    <div class="terminal-line">Bem-vindo ao terminal de <strong>João Augusto Lacerda</strong>.</div>
+                    <div class="terminal-line">Digite um comando ou clique nos atalhos para inspecionar meu perfil:
+                    </div>
+                    <div class="terminal-line terminal-muted">Ex: help, sobre, formacao, stack, qa, contato, clear
+                    </div>
+                </div>
+                <div class="terminal-input-container">
+                    <div class="terminal-input-row">
+                        <span class="prompt">recrutador@rh:~$</span>
+                        <input type="text" id="terminal-input" placeholder="Digite 'help' e pressione Enter..."
+                            autocomplete="off" aria-label="Comando do terminal">
+                    </div>
+                </div>
+                <div class="terminal-hints">
+                    <button type="button" class="hint-chip" onclick="runCmd('sobre')">sobre</button>
+                    <button type="button" class="hint-chip" onclick="runCmd('formacao')">formacao</button>
+                    <button type="button" class="hint-chip" onclick="runCmd('stack')">stack</button>
+                    <button type="button" class="hint-chip" onclick="runCmd('qa')">qa</button>
+                    <button type="button" class="hint-chip" onclick="runCmd('contato')">contato</button>
+                    <button type="button" class="hint-chip" onclick="runCmd('clear')">clear</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtro Recrutador -->
+    <div class="container filter-section">
+        <div class="filter-box">
+            <div class="filter-header">
+                <h2>🎯 Lente do Recrutador</h2>
+                <span>Selecione o foco da vaga para destacar as informações mais relevantes:</span>
+            </div>
+            <div class="filter-buttons">
+                <button type="button" class="filter-btn active" data-filter="all">Visão Geral</button>
+                <button type="button" class="filter-btn" data-filter="dev">Dev Web &amp; Dados</button>
+                <button type="button" class="filter-btn" data-filter="qa">Qualidade (QA)</button>
+                <button type="button" class="filter-btn" data-filter="edu">Docência &amp; Gestão</button>
+            </div>
+            <div class="dynamic-pitch" id="dynamic-pitch">
+                <strong>Perfil Integrado:</strong> Engenheiro de Computação e pós-graduando em Desenvolvimento Full
+                Stack, Cloud Computing e Ciência de Dados, unindo experiência prática em QA (Compass UOL) e docência
+                técnica (IDEP / C.E.J.O.).
+            </div>
+        </div>
+    </div>
+
+    <!-- Experiencia -->
+    <section id="experiencia">
+        <div class="container">
+            <h2 class="section-title">Experiência Profissional</h2>
+            <p class="section-desc">Atuação combinando qualidade de software, desenvolvimento web e docência técnica.
+            </p>
+
+            <div class="timeline">
+                <!-- Compass UOL -->
+                <div class="exp-card" data-tags="qa dev">
+                    <div class="exp-top">
+                        <div>
+                            <div class="exp-role">Automação de Testes e Garantia de Qualidade (QA)</div>
+                            <div class="exp-company">Compass UOL</div>
+                        </div>
+                        <span class="exp-date">2024</span>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Planejamento, execução e documentação de testes funcionais, exploratórios e automatizados
+                            com <strong>JUnit</strong>.</li>
+                        <li>Validação de regras de negócio, além de Smoke Tests.</li>
+                        <li>Rastreamento de defeitos no <strong>Jira</strong> e participação em procesos ágeis (Scrum e Kanban).</li>
+                    </ul>
+                    <div class="tags-row">
+                        <span class="tag">QA &amp; Automação</span>
+                        <span class="tag">JUnit</span>
+                        <span class="tag">Jira</span>
+                        <span class="tag">Scrum / Kanban</span>
+                    </div>
+                </div>
+
+                <!-- IDEP -->
+                <div class="exp-card" data-tags="edu dev">
+                    <div class="exp-top">
+                        <div>
+                            <div class="exp-role">Professor / Instrutor de Informática Aplicada</div>
+                            <div class="exp-company">IDEP – Instituto Estadual de Desenvolvimento da Educação
+                                Profissional</div>
+                        </div>
+                        <span class="exp-date">Nov 2026 </span>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Docência técnica na educação profissional, ministrando aulas práticas e teóricas de
+                            informática aplicada e fundamentos de computação.</li>
+                        <li>Ensino estruturado de hardware, segurança digital e ferramentas corporativas.</li>
+                        <li>Elaboração de materiais didáticos, exercícios práticos e acompanhamento do desempenho em sala e plataforma digital.</li>
+                    </ul>
+                    <div class="tags-row">
+                        <span class="tag">Docência Técnica</span>
+                        <span class="tag">Fundamentos de Computação</span>
+                        <span class="tag">Segurança Digital</span>
+                        <span class="tag">Excel &amp; Produtividade</span>
+                    </div>
+                </div>
+
+                <!-- CEJO -->
+                <div class="exp-card" data-tags="edu dev">
+                    <div class="exp-top">
+                        <div>
+                            <div class="exp-role">Proprietário e Instrutor de Informática e Programação</div>
+                            <div class="exp-company">Centro Educacional João Oliveira (C.E.J.O.)</div>
+                        </div>
+                        <span class="exp-date">Out 2026</span>
+                    </div>
+                    <ul class="exp-list">
+                        <li>Ensino prático de lógica de programação, produtividade e informática aplicada, com atendimento direto ao público e resolução de problemas.</li>
+                        <li>Desenvolvimento e manutenção de rotinas digitais e suporte técnico a computadores e redes locais.</li>
+                    </ul>
+                    <div class="tags-row">
+                        <span class="tag">Lógica de Programação</span>
+                        <span class="tag">Gestão &amp; Atendimento</span>
+                        <span class="tag">Excel Avançado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">Projetos em Destaque</h2>
+            <p class="section-desc">Aplicações práticas envolvendo Inteligência Artificial, desenvolvimento web e automação de dados.</p>
+
+            <div class="projects-grid">
+                <!-- Projeto 1 -->
+                <article class="project-card" data-tags="dev">
+                    <div>
+                        <div class="project-category">TCC · IA &amp; Python</div>
+                        <h3 class="project-title">Diagnóstico de Pneumonia por Raio-X</h3>
+                        <p class="project-desc">Classificação de radiografias torácicas com Deep Learning e Redes
+                            Neurais Convolucionais (TensorFlow/Keras) entre Normal, Pneumonia Viral e Bacteriana.</p>
+                        <div class="tags-row">
+                            <span class="tag">Python</span>
+                            <span class="tag">TensorFlow / Keras</span>
+                            <span class="tag">CNNs</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-details" onclick="openModal('pneumonia')">Ver detalhes e
+                        repositório</button>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card" data-tags="dev">
+                    <div>
+                        <div class="project-category">projeto_lojas</div>
+                        <h3 class="project-title">carrinho-compras</h3>
+                        <p class="project-desc">Uma aplicação interativa que simula o fluxo de adição de produtos em um carrinho de compras, realizando o cálculo
+                        automático de subtotais e do valor total geral.</p>
+                        <div class="tags-row">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">HTML 5</span>
+                            <span class="tag">CSS 3</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-details" onclick="openModal('carrinho')">Ver detalhes e
+                        arquitetura</button>
+                </article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills  -->
+    <section id="habilidades">
+        <div class="container">
+            <h2 class="section-title">Stack Técnica</h2>
+            <p class="section-desc">Tecnologias e práticas com foco em desenvolvimento web, dados e qualidade de
+                software.</p>
+
+            <div class="skills-grid">
+                <div class="skill-group" data-tags="dev">
+                    <h3>💻 Web, Programação &amp; Dados</h3>
+                    <div class="skill-pills">
+                        <span class="skill-pill">HTML5 &amp; CSS3</span>
+                        <span class="skill-pill">JavaScript</span>
+                        <span class="skill-pill">PHP</span>
+                        <span class="skill-pill">SQL / MySQL</span>
+                        <span class="skill-pill">Git</span>
+                        <span class="skill-pill">GitHub / GitLab</span>
+                    </div>
+                </div>
+
+                <div class="skill-group" data-tags="qa dev">
+                    <h3>🧪 Qualidade de Software (QA)</h3>
+                    <div class="skill-pills">
+                        <span class="skill-pill">Testes Funcionais</span>
+                        <span class="skill-pill">JUnit</span>
+                        <span class="skill-pill">Smoke Tests</span>
+                        <span class="skill-pill">Jira</span>
+                        <span class="skill-pill">Scrum &amp; Kanban</span>
+                    </div>
+                </div>
+
+                <div class="skill-group" data-tags="edu">
+                    <h3>📊Produtividade &amp; Docência</h3>
+                    <div class="skill-pills">
+                        <span class="skill-pill">Excel Avançado</span>
+                        <span class="skill-pill">Didática Técnica</span>
+                        <span class="skill-pill">Resolução de Problemas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educação e certificados-->
+    <section id="formacao" class="section-alt-top">
+        <div class="container">
+            <h2 class="section-title">Formação &amp; Certificações</h2>
+            <p class="section-desc">Base acadêmica e cursos complementares selecionados.</p>
+
+            <div class="edu-cert-grid">
+                <!-- Coluna de estudos -->
+                <div>
+                    <h3 class="col-subtitle">Formação Acadêmica</h3>
+
+                    <div class="edu-card" data-tags="dev">
+                        <span class="edu-status status-next">EM ANDAMENTO</span>
+                        <h4 class="edu-title">Pós-graduação lato sensu — Desenvolvimento Full Stack e Cloud Computing
+                        </h4>
+                        <p class="edu-inst">Gran Faculdade</p>
+                    </div>
+
+                    <div class="edu-card" data-tags="dev edu">
+                        <span class="edu-status status-next">EM ANDAMENTO</span>
+                        <h4 class="edu-title">Pós-graduação lato sensu — Ciência de Dados</h4>
+                        <p class="edu-inst">Gran Faculdade</p>
+                    </div>
+
+                    <div class="edu-card" data-tags="dev qa edu">
+                        <span class="edu-status status-done">CONCLUÍDO – JAN / 2026</span>
+                        <h4 class="edu-title">Bacharelado em Engenharia de Computação</h4>
+                        <p class="edu-inst">Centro Universitário Internacional (UNINTER) · Colação em fev/2026</p>
+                    </div>
+                </div>
+
+                <!-- Certificados-->
+                <div>
+                    <h3 class="col-subtitle">Certificações Selecionadas</h3>
+                    <div class="cert-list">
+                        <div class="cert-item" data-tags="qa dev">
+                            <div>
+                                <div class="cert-name">AWS for Software Quality &amp; Test Automation</div>
+                                <div class="cert-org">Compass UOL (2024)</div>
+                            </div>
+                            <span class="cert-hours">400h</span>
+                        </div>
+
+                        <div class="cert-item" data-tags="dev">
+                            <div>
+                                <div class="cert-name">Desenvolvimento Web (HTML, CSS, UX)</div>
+                                <div class="cert-org">Alura (2023)</div>
+                            </div>
+                            <span class="cert-hours">Certificado</span>
+                        </div>
+
+                        <div class="cert-item" data-tags="dev qa">
+                            <div>
+                                <div class="cert-name">Nivelamento em TI (Lógica, Scripts e Linux)</div>
+                                <div class="cert-org">Hackers do Bem (2024)</div>
+                            </div>
+                            <span class="cert-hours">80h</span>
+                        </div>
+
+                        <div class="cert-item" data-tags="dev">
+                            <div>
+                                <div class="cert-name">Cibersegurança Fundamental</div>
+                                <div class="cert-org">Hackers do Bem (2026)</div>
+                            </div>
+                            <span class="cert-hours">96h</span>
+                        </div>
+
+                        <div class="cert-item" data-tags="edu dev">
+                            <div>
+                                <div class="cert-name">BI com Excel: Dashboard com Power Query</div>
+                                <div class="cert-org">Alura</div>
+                            </div>
+                            <span class="cert-hours">Certificado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contatos no footer -->
+    <footer id="contato">
+        <div class="container">
+            <div class="contact-box">
+                <div>
+                    <h2 class="footer-heading">Vamos conversar?</h2>
+                    <p class="footer-sub">Disponível para estágio e oportunidades em Ji-Paraná/RO ou remoto.</p>
+                </div>
+                <div class="contact-actions">
+                    <a href="https://wa.me/5569993916168" target="_blank" rel="noopener noreferrer"
+                        class="btn-primary">WhatsApp: (69) 99391-6168</a>
+                    <button type="button" class="btn-secondary" onclick="copyEmail()">lacerdajoao@proton.me</button>
+                    <a href="https://github.com/joao-lc" target="_blank" rel="noopener noreferrer"
+                        class="btn-secondary">GitHub</a>
+                    <a href="https://www.linkedin.com/in/joao-lacerda-57160a192" target="_blank"
+                        rel="noopener noreferrer" class="btn-secondary">LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© <span id="current-year">2026</span> João Augusto Oliveira Lacerda.</span>
+                <span>Ji-Paraná – Rondônia, Brasil</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Projeto detalhado -->
+    <div class="modal-overlay" id="project-modal" onclick="closeModalOnBg(event)" role="dialog" aria-modal="true"
+        aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fechar janela">✕</button>
+            <div id="modal-category" class="project-category"></div>
+            <h3 id="modal-title" class="modal-title-text"></h3>
+            <p id="modal-body" class="modal-body-text"></p>
+            <div id="modal-highlights" class="modal-highlights-box"></div>
+            <a id="modal-link" class="btn-primary modal-link-btn" href="#" target="_blank"
+                rel="noopener noreferrer">Abrir repositório</a>
+        </div>
+    </div>
+
+    <!-- Copia -->
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
+        E-mail lacerdajoao@proton.me copiado!
+    </div>
+
+    <!-- JavaScript -->
+    <script src="JavaScript/Script.js"></script>
+</body>
+
+</html>
